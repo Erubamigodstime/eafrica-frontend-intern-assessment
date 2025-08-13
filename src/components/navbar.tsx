@@ -26,6 +26,7 @@ export default function Navbar() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [showCart, setShowCart] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -42,14 +43,20 @@ export default function Navbar() {
   useEffect(() => {
     if (searchValue.length > 0) {
       const regex = new RegExp(searchValue, "gi");
-      const filtered = allProducts
-        .filter((product) => regex.test(product.title))
-        .slice(0, 5);
-      setSuggestions(filtered);
+      let filtered = allProducts.filter((product) => regex.test(product.title));
+
+      // Filter by category if one is selected
+      if (selectedCategory) {
+        filtered = filtered.filter(
+          (product) => product.category === selectedCategory
+        );
+      }
+
+      setSuggestions(filtered.slice(0, 5));
     } else {
       setSuggestions([]);
     }
-  }, [searchValue, allProducts]);
+  }, [searchValue, allProducts, selectedCategory]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchValue(e.target.value);
@@ -93,13 +100,35 @@ export default function Navbar() {
     setShowCart(false);
   };
 
+  const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedCategory(e.target.value);
+  };
+
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <nav className="flex items-center justify-between gap-4 px-5 py-4 fixed top-0 w-full z-50">
+    <nav
+      className={`flex items-center justify-between gap-5 px-5 py-4 fixed top-0 w-full z-50 ${
+        isScrolled ? "bg-zinc-950" : "bg-transparent"
+      } transition-all duration-300`}
+    >
       <a href="/">
         <Image src="/NYX-logo.svg" alt="NYX" width={80} height={32} priority />
       </a>
 
-      <div className="hidden items-center gap-2 flex-1 max-w-xl md:flex relative">
+      <div className="flex items-center gap-2 flex-1 max-w-xl relative">
         <div className="relative flex-1">
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
             <svg
@@ -136,7 +165,9 @@ export default function Navbar() {
         <select
           name="category"
           id="category"
-          className="w-20 h-12 rounded-xl border border-zinc-700 bg-zinc-950 px-3 text-sm outline-none focus:ring-2 focus:ring-foreground/20 appearance-none opacity-70 backdrop-blur-xs flex align-center justify-center text-center"
+          value={selectedCategory}
+          onChange={handleCategoryChange}
+          className="w-20 h-12 rounded-br-xl rounded-tr-xl border border-zinc-700 bg-zinc-950 px-3 text-sm outline-none focus:ring-2 focus:ring-foreground/20 appearance-none backdrop-blur-xs flex align-center justify-center text-center absolute right-0"
           aria-label="Select category"
         >
           <option value="">All</option>
@@ -162,6 +193,9 @@ export default function Navbar() {
                   </div>
                 </li>
               ))}
+              <li className="hover:bg-gray-600 w-full h-full p-3 cursor-pointer text-zinc-400 font-light text-center text-sm">
+                Nothing more to see here
+              </li>
             </ul>
           </div>
         )}

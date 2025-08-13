@@ -1,3 +1,4 @@
+import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import Product from "@/components/product";
 
@@ -8,11 +9,12 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-20">
+    <div className="flex flex-col pt-[100px]">
       <div className="static">
         <Navbar />
       </div>
       <Product />
+      <Footer />
     </div>
   );
 }

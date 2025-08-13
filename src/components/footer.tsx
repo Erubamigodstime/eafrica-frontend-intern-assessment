@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="bg-background border-t border-black/10 py-12 mt-10">
+    <footer className="bg-gray-800 border-t border-black/10 py-12 mt-10">
       <div className="max-w-6xl mx-auto px-5">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
@@ -27,7 +27,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/"
-                  className="text-gray-600 hover:text-gray-100 text-sm transition-colors"
+                  className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Home
                 </a>
@@ -35,7 +35,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/products"
-                  className="text-gray-600 hover:text-gray-100 text-sm transition-colors"
+                  className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Products
                 </a>
@@ -51,7 +51,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/products?category=men's clothing"
-                  className="text-gray-600 hover:text-gray-100 text-sm transition-colors"
+                  className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Men's Clothing
                 </a>
@@ -59,7 +59,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/products?category=women's clothing"
-                  className="text-gray-600 hover:text-gray-100 text-sm transition-colors"
+                  className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Women's Clothing
                 </a>
@@ -67,7 +67,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/products?category=jewelery"
-                  className="text-gray-600 hover:text-gray-100 text-sm transition-colors"
+                  className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Jewelry
                 </a>
@@ -75,7 +75,7 @@ export default function Footer() {
               <li>
                 <a
                   href="/products?category=electronics"
-                  className="text-gray-600 hover:text-gray-100 text-sm transition-colors"
+                  className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Electronics
                 </a>
