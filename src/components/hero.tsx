@@ -19,9 +19,12 @@ export default function Hero() {
         <p className="mt-2 text-gray-400 font-sans text-xl">
           Spend Like No One’s Watching
         </p>
-        <button className="mt-8 bg-white text-black py-3 px-4 rounded w-full font-sans font-bold border-[0.5px] text-sm sm:w-1/2 cursor-pointer hover:bg-zinc-950 hover:text-white hover:border-white transition-all duration-800">
-          <a href="/products">Shop Now</a>
-        </button>
+        <a
+          href="/products"
+          className="mt-8 bg-white text-black py-3 px-4 rounded w-full font-sans font-bold border-[0.5px] text-sm sm:w-1/2 cursor-pointer hover:bg-zinc-950 hover:text-white hover:border-white transition-all duration-800"
+        >
+          Shop Now
+        </a>
       </article>
     </section>
   );

@@ -1,9 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ProductModal from "./productModal";
+
+interface Product {
+  id: number;
+  title: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+  rating: {
+    rate: number;
+    count: number;
+  };
+}
 
 export default function BestSellers() {
-  const [products, setProducts] = useState<any[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
     fetch("https://fakestoreapi.com/products/")
@@ -14,6 +30,16 @@ export default function BestSellers() {
       .catch((error) => console.error("Error fetching products:", error));
   }, []);
 
+  const handleProductClick = (product: Product) => {
+    setSelectedProduct(product);
+    setShowModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowModal(false);
+    setSelectedProduct(null);
+  };
+
   return (
     <div className="mb-10 p">
       <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:max-w-7xl lg:px-8 relative cursor-pointer">
@@ -23,27 +49,27 @@ export default function BestSellers() {
 
         <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
           {products?.map((product) => (
-            <div key={product.id} className="group relative">
+            <div
+              key={product.id}
+              className="group relative cursor-pointer"
+              onClick={() => handleProductClick(product)}
+            >
               <img
-                alt={product.imageAlt}
+                alt={product.title}
                 src={product.image}
-                className="aspect-square w-full p-4 rounded-md bg-zinc-600 object-contain group-hover:bg-zinc-300 lg:aspect-auto lg:h-80"
+                className="aspect-square w-full p-4 rounded-md bg-zinc-600 object-contain group-hover:bg-zinc-300 lg:aspect-auto lg:h-80 transition-all ease-in-out duration-700"
               />
               <div className="mt-4 flex justify-between">
-                {/* Title */}
                 <div>
-                  <h3 className="text-sm text-gray-200">
-                    <a href={product.href}>
-                      <span aria-hidden="true" className="absolute inset-0" />
-                      {product.title}
-                    </a>
+                  <h3 className="text-sm text-gray-200 group-hover:text-white transition-colors">
+                    {product.title}
                   </h3>
                   <p className="mt-1 text-sm text-gray-500 capitalize">
                     {product.category}
                   </p>
 
                   <p className="text-lg font-black text-gray-200">
-                    ₦{product.price}
+                    ${product.price}
                   </p>
                 </div>
               </div>
@@ -57,6 +83,12 @@ export default function BestSellers() {
           See more
         </a>
       </div>
+
+      <ProductModal
+        product={selectedProduct}
+        isOpen={showModal}
+        onClose={handleCloseModal}
+      />
     </div>
   );
 }

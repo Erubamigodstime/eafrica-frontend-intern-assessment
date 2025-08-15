@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ProductModal from "./productModal";
+import { useRouter } from "next/navigation";
 
 interface Product {
   id: number;
@@ -16,28 +16,34 @@ interface Product {
   };
 }
 
-export default function Product() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [showModal, setShowModal] = useState(false);
+interface ProductProps {
+  initialProducts?: Product[];
+}
+
+export default function Product({ initialProducts = [] }: ProductProps) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [allProducts, setAllProducts] = useState<Product[]>(initialProducts);
+  const [isLoading, setIsLoading] = useState(initialProducts.length === 0);
+  const router = useRouter();
 
   useEffect(() => {
-    setIsLoading(true);
-    fetch("https://fakestoreapi.com/products/")
-      .then((response) => response.json())
-      .then((data) => {
-        setAllProducts(data);
-        setProducts(data);
-        setIsLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error fetching products:", error);
-        setIsLoading(false);
-      });
-  }, []);
+    // Only fetch if we don't have initial products
+    if (initialProducts.length === 0) {
+      setIsLoading(true);
+      fetch("https://fakestoreapi.com/products/")
+        .then((response) => response.json())
+        .then((data) => {
+          setAllProducts(data);
+          setProducts(data);
+          setIsLoading(false);
+        })
+        .catch((error) => {
+          console.error("Error fetching products:", error);
+          setIsLoading(false);
+        });
+    }
+  }, [initialProducts.length]);
 
   useEffect(() => {
     if (selectedCategory === "all") {
@@ -55,13 +61,7 @@ export default function Product() {
   };
 
   const handleProductClick = (product: Product) => {
-    setSelectedProduct(product);
-    setShowModal(true);
-  };
-
-  const handleCloseModal = () => {
-    setShowModal(false);
-    setSelectedProduct(null);
+    router.push(`/products/id?productId=${product.id}`);
   };
 
   const ProductSkeleton = () => (
@@ -114,8 +114,8 @@ export default function Product() {
             className="px-4 py-2 rounded-md border border-zinc-700 bg-zinc-950 text-white text-sm outline-none focus:ring-2 focus:ring-foreground/20 appearance-none text-center"
           >
             <option value="all">All Categories</option>
-            <option value="men's clothing">Men's Clothing</option>
-            <option value="women's clothing">Women's Clothing</option>
+            <option value="men's clothing">Men&apos;s Clothing</option>
+            <option value="women's clothing">Women&apos;s Clothing</option>
             <option value="jewelery">Jewelry</option>
             <option value="electronics">Electronics</option>
           </select>
@@ -155,12 +155,6 @@ export default function Product() {
               </div>
             ))}
       </div>
-
-      <ProductModal
-        product={selectedProduct}
-        isOpen={showModal}
-        onClose={handleCloseModal}
-      />
     </>
   );
 }

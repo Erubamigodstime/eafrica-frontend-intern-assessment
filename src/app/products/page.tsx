@@ -7,13 +7,13 @@ export const metadata = {
   description: "Explore our exclusive range of products at NYX.",
 };
 
-export default function Home() {
+export default function ProductsPage() {
   return (
     <div className="flex flex-col pt-[100px]">
       <div className="static">
         <Navbar />
       </div>
-      <Product />
+      <Product initialProducts={[]} />
       <Footer />
     </div>
   );

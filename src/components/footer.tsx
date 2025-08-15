@@ -50,7 +50,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="/products?category=men's clothing"
+                  href="/products"
                   className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Men's Clothing
@@ -58,7 +58,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/products?category=women's clothing"
+                  href="/products"
                   className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Women's Clothing
@@ -66,7 +66,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/products?category=jewelery"
+                  href="/products"
                   className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Jewelry
@@ -74,7 +74,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/products?category=electronics"
+                  href="/products"
                   className="text-gray-400 hover:text-gray-100 text-sm transition-colors"
                 >
                   Electronics
