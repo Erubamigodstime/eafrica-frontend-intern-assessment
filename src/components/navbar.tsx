@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import ProductModal from "./productModal";
-import Cart from "./cart";
+import ProductModal from "./ProductModal";
+import Cart from "./Cart";
 
 interface Product {
   id: number;

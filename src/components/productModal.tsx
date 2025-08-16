@@ -11,7 +11,7 @@ interface Product {
     rate: number;
     count: number;
   };
-}
+} 
 
 interface ProductModalProps {
   product: Product | null;

@@ -1,8 +1,8 @@
-import Navbar from "@/components/navbar";
-import Hero from "@/components/hero";
-import AboutUs from "@/components/aboutUs";
-import BestSellers from "@/components/bestSellers";
-import Footer from "@/components/footer";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import AboutUs from "@/components/AboutUs";
+import BestSellers from "@/components/BestSellers";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (

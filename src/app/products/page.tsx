@@ -1,6 +1,6 @@
-import Footer from "@/components/footer";
-import Navbar from "@/components/navbar";
-import Product from "@/components/product";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import Product from "@/components/Product";
 
 export const metadata = {
   title: "Products | NYX",

@@ -71,20 +71,29 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
 
   if (!isOpen) return null;
 
+  const handleRemove = async (productId: number) => {
+    if (!cartData.length) return;
+
+    const cart = cartData[0];
+    const updatedProducts = cart.products.filter(
+      (p) => p.productId !== productId
+    );
+
+    const updatedCart = { ...cart, products: updatedProducts };
+    setCartData([updatedCart]);
+  }
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
-
       <div className="absolute inset-y-0 right-0 flex max-w-full pl-10">
         <div className="w-screen max-w-md transform transition-transform">
           <div className="flex h-full flex-col bg-zinc-950 shadow-xl">
+            {/* Header */}
             <div className="flex items-start justify-between px-4 py-6 sm:px-6 border-b border-zinc-800">
-              <h2 className="text-lg font-semibold text-white">
-                Shopping Cart
-              </h2>
+              <h2 className="text-lg font-semibold text-white">Shopping Cart</h2>
               <button
                 onClick={onClose}
                 className="p-2 rounded-md text-gray-400 hover:text-white hover:bg-zinc-800 transition-colors"
@@ -106,6 +115,7 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
               </button>
             </div>
 
+            {/* Cart items */}
             <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
               {loading ? (
                 <div className="space-y-4">
@@ -134,7 +144,6 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
                           className="w-full h-full object-contain"
                         />
                       </div>
-
                       <div className="flex-1 flex flex-col justify-between">
                         <div>
                           <h3 className="text-sm font-medium text-white line-clamp-2">
@@ -144,7 +153,6 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
                             {item?.category}
                           </p>
                         </div>
-
                         <div className="flex items-end justify-between">
                           <p className="text-sm text-gray-400">
                             Qty {item?.quantity}
@@ -156,7 +164,10 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
                                 (item?.price || 0) * (item?.quantity || 0)
                               ).toFixed(2)}
                             </p>
-                            <button className="text-xs text-red-400 hover:text-red-300 transition-colors">
+                            <button
+                              onClick={() => handleRemove(item?.id!)}
+                              className="text-xs text-red-400 hover:text-red-300 transition-colors"
+                            >
                               Remove
                             </button>
                           </div>
@@ -192,6 +203,7 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
               )}
             </div>
 
+            {/* Footer */}
             {cartItems.length > 0 && (
               <div className="border-t border-zinc-800 px-4 py-6 sm:px-6">
                 <div className="flex justify-between text-base font-semibold text-white mb-4">
@@ -201,11 +213,9 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
                 <p className="text-sm text-gray-400 mb-6">
                   Shipping and taxes calculated at checkout.
                 </p>
-
                 <button className="w-full bg-white text-black font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition-colors mb-4">
                   Checkout
                 </button>
-
                 <div className="text-center">
                   <button
                     onClick={onClose}

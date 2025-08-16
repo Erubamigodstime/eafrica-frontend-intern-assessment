@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ProductModal from "./productModal";
+import ProductModal from "./ProductModal";
 
 interface Product {
   id: number;
