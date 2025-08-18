@@ -58,10 +58,10 @@ useEffect(() => {
       <div className="mt-6 text-center text-white">
         <p className="text-lg font-medium">
           Your order number is:{" "}
-          <span className="font-bold text-green-600">{orderNumber ?? "Loading..."}</span>
+          <span className="font-bold text-white">{orderNumber ?? "Loading..."}</span>
         </p>
         <p className="text-sm text-gray-400 mt-2">
-          You’ll receive an email confirmation with your order details shortly.
+          {"You'll"}receive an email confirmation with your order details shortly.
         </p>
       </div>
     </div>

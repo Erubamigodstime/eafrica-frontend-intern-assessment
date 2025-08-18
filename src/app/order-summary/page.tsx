@@ -69,7 +69,7 @@ export default function OrderSummaryPage() {
             fullName,
             address,
             total: total.toString(),
-            products: JSON.stringify(mergedProducts), 
+            products: JSON.stringify(mergedProducts),
         }).toString();
         router.push(`/order-confirmation?${query}`);
     };
@@ -77,5 +77,13 @@ export default function OrderSummaryPage() {
 
     if (loading) return <div className="text-center text-white mt-10">Loading...</div>;
 
-    return <OrderSummary fullName={fullName} address={address} products={mergedProducts} total={total} onConfirm={handleConfirm} />;
+    return (
+        <OrderSummary
+            fullName={fullName}
+            address={address}
+            products={mergedProducts}
+            total={total}
+            onConfirm={handleConfirm}
+        />
+    );
 }
