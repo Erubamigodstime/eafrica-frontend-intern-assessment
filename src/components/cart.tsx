@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 interface CartItem {
   id: number;
@@ -29,6 +30,8 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
   const [cartData, setCartData] = useState<CartItem[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
+
 
   useEffect(() => {
     if (isOpen) {
@@ -213,7 +216,9 @@ export default function Cart({ isOpen, onClose }: CartComponentProps) {
                 <p className="text-sm text-gray-400 mb-6">
                   Shipping and taxes calculated at checkout.
                 </p>
-                <button className="w-full bg-white text-black font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition-colors mb-4">
+                <button
+                  onClick={() => router.push("/checkout")}
+                  className="w-full bg-white text-black font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition-colors mb-4">
                   Checkout
                 </button>
                 <div className="text-center">
