@@ -110,7 +110,7 @@ export default function CheckoutForm() {
         </div>
       </div>
 
-      <button type="submit" className="w-full bg-white text-black font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition-colors">
+      <button type="submit" className="cursor-pointer w-full bg-white text-black font-semibold py-3 px-6 rounded-xl hover:bg-gray-100 transition-colors">
         Place Order
       </button>
     </form>

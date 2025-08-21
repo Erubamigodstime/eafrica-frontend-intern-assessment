@@ -205,7 +205,7 @@ export default function Navbar() {
         type="button"
         onClick={handleCartClick}
         aria-label="Open cart"
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-zinc-950 text-white hover:bg-black/[.03] opacity-70 backdrop-blur-xs"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-zinc-950 text-white hover:bg-black/[.03] opacity-70 backdrop-blur-xs  cursor-pointer"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
